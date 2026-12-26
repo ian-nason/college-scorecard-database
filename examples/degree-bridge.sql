@@ -1,15 +1,15 @@
 -- Example 2: Field-of-study rows against the NCES CIP2020->SOC2018 degree
 -- bridge, at the ONLY defensible resolution: the 4-digit CIP prefix.
 --
--- Input `pairs`: the real (non-sentinel) CIP6 x SOC pairs of the NCES
--- CIP2020-SOC2018 crosswalk forward listing (5,723 unique pairs, 1,948
--- CIP6 programs; sentinel "no match" codes excluded). The tested run
--- derived them from the pinned official workbook
--- (https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx,
--- sha256 ba3d59a1...) because the nces-cip-soc datapond dataset was not yet
--- published at run time; swap in that dataset's pair table when it is live.
---   CREATE TEMP TABLE pairs AS SELECT * FROM read_csv('pairs.csv', all_varchar=true, header=true);
---   -- columns: cip6 (e.g. '01.0101'), soc (e.g. '19-1011')
+-- Input: the `pairs` table of the published nces-cip-soc datapond dataset -
+-- the 5,723 real (non-sentinel) CIP6 x SOC pairs of the NCES CIP2020-SOC2018
+-- crosswalk forward listing over 1,948 CIP6 programs (workbook sha256
+-- ba3d59a1..., published 2020-04-30):
+--   ATTACH 'https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/19ce20a62b09338d8bc47dafbad7ebedc17f58f7/nces_cip_soc.duckdb' AS cipsoc (READ_ONLY);
+--   CREATE TEMP TABLE pairs AS SELECT cip2020_code AS cip6, soc2018_code AS soc FROM cipsoc.pairs;
+-- (The tested run attached a hash-verified local copy of that artifact,
+-- sha256 fa156d6b..., and cross-checked the pair list against the pinned
+-- official workbook itself: identical 5,723 pairs.)
 --
 -- RESOLUTION LIMITS (read before using any number below):
 -- * CIP4 (Scorecard CIPCODE) is a BROADER grouping than the crosswalk's

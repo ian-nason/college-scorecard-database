@@ -23,20 +23,18 @@ UNITID) before a substantive join.
 
 ## 2. `degree-bridge.sql` — NCES CIP→SOC degree bridge at CIP4
 
-The NCES CIP2020→SOC2018 crosswalk (pinned official workbook, sha256
-`ba3d59a1...`; 5,723 real unique forward pairs over 1,948 CIP6 programs —
-sentinel "no match" codes excluded) is bridged to the program file at the
-**4-digit CIP prefix**, the only resolution the Scorecard program key
-supports: **218,402 of 223,587** program rows have a CIP4 prefix represented
-by at least one matched NCES program. The most common unbridged prefixes are
-`3099`, `5111`, `3000`, `5199`. Parts (c)/(d) report the overlap by
-credential level and 2-digit CIP family with observed vs `PS` vs `NA`
-one-year-earnings counts side by side.
-
-The run derived the pair list from the pinned workbook because the
-`nces-cip-soc` datapond dataset was not yet published at execution time
-(`expected-results/` labels the source); swap in that dataset's pair table
-when it is live.
+The `pairs` table of the published **nces-cip-soc** datapond dataset
+(`Nason/nces-cip-soc-database`, revision `19ce20a6...`; the 5,723 real
+unique forward pairs of the NCES CIP2020→SOC2018 crosswalk over 1,948 CIP6
+programs — sentinel "no match" codes excluded) is bridged to the program
+file at the **4-digit CIP prefix**, the only resolution the Scorecard
+program key supports: **218,402 of 223,587** program rows have a CIP4 prefix
+represented by at least one matched NCES program. The most common unbridged
+prefixes are `3099`, `5111`, `3000`, `5199`. Parts (c)/(d) report the
+overlap by credential level and 2-digit CIP family with observed vs `PS` vs
+`NA` one-year-earnings counts side by side. The tested run also re-derived
+the pair list from the pinned official workbook (sha256 `ba3d59a1...`)
+directly: identical 5,723 pairs, identical results.
 
 ### Resolution limits (apply to both examples)
 
