@@ -1,0 +1,101 @@
+{
+  "dataset_id": "college-scorecard",
+  "frozen_utc": "2026-12-26T19:55:00Z",
+  "release_page": "https://collegescorecard.ed.gov/data/",
+  "documentation_page": "https://collegescorecard.ed.gov/data/data-documentation/",
+  "release_page_last_updated": "November 2, 2026",
+  "note": "All row/column/value counts below are DATED CONTROLS for the editions pinned here (checked 2026-12-26). A newer edition must re-freeze this plan from its own profiling run; counts are never forced onto a new vintage. The (UNITID, OPEID6, CIPCODE, CREDLEV) key-uniqueness gate and the dictionary-coverage gate are structural and apply to every edition.",
+  "downloads": {
+    "institution_zip": {
+      "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip",
+      "sha256": "4c31be45bb6defc17a972a8084a88d3d7ba4a4044884ea9529c03c7570a7305d",
+      "bytes": 24209950,
+      "last_modified": "Mon, 02 Nov 2026 17:12:01 GMT",
+      "retrieved_utc": "2026-12-26T19:45:42Z",
+      "member": "Most-Recent-Cohorts-Institution.csv",
+      "member_bytes": 101955673,
+      "member_sha256": "f6337c0038c0eee635d56d05ffb3e9a58105984af63c2e69b4230ced93a8c072",
+      "archive_metadata_excluded": ["__MACOSX/._Most-Recent-Cohorts-Institution.csv"]
+    },
+    "field_of_study_zip": {
+      "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
+      "sha256": "d42cd9ec5ffb4868e0f87f988fdbe10dc6c78adf427f9f6e5026a706d715be06",
+      "bytes": 33857926,
+      "last_modified": "Thu, 08 Oct 2026 22:27:22 GMT",
+      "retrieved_utc": "2026-12-26T19:45:42Z",
+      "member": "Most-Recent-Cohorts-Field-of-Study.csv",
+      "member_bytes": 197739166,
+      "member_sha256": "2559922449453b6cc137c65d1a4e84c3202c89617b955b60c34ea6cefb89c6cc",
+      "archive_metadata_excluded": []
+    },
+    "dictionary_xlsx": {
+      "url": "https://collegescorecard.ed.gov/files/CollegeScorecardDataDictionary.xlsx",
+      "sha256": "8d258487f252aedc8c87bace61556446d49245bfe374734548bd861118e5cc4c",
+      "bytes": 769715,
+      "last_modified": "Wed, 09 Dec 2026 20:50:02 GMT",
+      "retrieved_utc": "2026-12-26T19:45:42Z",
+      "readme_release_line": "Released October 15, 2026",
+      "note": "This collegescorecard.ed.gov/files URL is NEWER (2026-12-09) than the old assets URL; it carries the cohort-map sheets."
+    }
+  },
+  "committed_sources": {
+    "most_recent_cohorts_institution.csv.gz": {
+      "gz_sha256": "f4b74cc329b6f5ed80607b8c33ce608336497b712fed91adce15678b138cea05",
+      "gz_bytes": 23724701,
+      "member_sha256": "f6337c0038c0eee635d56d05ffb3e9a58105984af63c2e69b4230ced93a8c072"
+    },
+    "most_recent_cohorts_field_of_study.csv.gz": {
+      "gz_sha256": "79271210a4bd25b2047ed253be12cb78f870482ff1ed3ae742f54164b6c621da",
+      "gz_bytes": 32781093,
+      "member_sha256": "2559922449453b6cc137c65d1a4e84c3202c89617b955b60c34ea6cefb89c6cc"
+    },
+    "CollegeScorecardDataDictionary.xlsx": {
+      "sha256": "8d258487f252aedc8c87bace61556446d49245bfe374734548bd861118e5cc4c",
+      "bytes": 769715
+    }
+  },
+  "controls": {
+    "institution": {
+      "rows": 6272,
+      "columns": 3379,
+      "unitid_distinct": 6272,
+      "opeid6_groups": 4956,
+      "multi_unit_opeid6_groups": 466,
+      "md_earn_wne_p10": {"numeric": 5289, "PS": 622, "NA": 361}
+    },
+    "field_of_study": {
+      "rows": 223587,
+      "columns": 230,
+      "non_numeric_unitid_rows": 5573,
+      "unitid_distinct": 6013,
+      "valid_numeric_unitid_distinct": 6012,
+      "opeid6_distinct": 5626,
+      "key3_unitid_cip_credlev_excess_rows": 4712,
+      "key4_unitid_opeid6_cip_credlev_excess_rows": 0,
+      "earn_mdn_hi_1yr": {"numeric": 48316, "PS": 134961, "NA": 40310}
+    },
+    "dictionary_sheets": {
+      "Institution_Data_Dictionary": 3748,
+      "Most_Recent_Inst_Cohort_Map": 3379,
+      "FieldOfStudy_Data_Dictionary": 244,
+      "FieldOfStudy_Cohort_Map": 1797
+    },
+    "known_case_only_dictionary_spellings": {
+      "D150_4_AIANOLD": "D150_4_AIANOld",
+      "D150_4_HISPOLD": "D150_4_HISPOld",
+      "D150_L4_AIANOLD": "D150_L4_AIANOld",
+      "D150_L4_HISPOLD": "D150_L4_HISPOld"
+    }
+  },
+  "missing_tokens": ["PS", "NA"],
+  "token_census_2026_12_26": {
+    "note": "Full-file cell census of the pinned editions (informational, not a gate): the only non-value tokens are 'PS' (privacy suppressed) and 'NA' (not available/not applicable). No literal 'NULL' tokens and no empty cells exist in either file. The 5,573 field-of-study rows without a numeric UNITID all carry UNITID='NA'.",
+    "institution": {"total_cells": 21193088, "PS": 8143927, "NA": 3675691, "empty": 0, "NULL": 0},
+    "field_of_study": {"total_cells": 51425010, "PS": 34643821, "NA": 3107678, "empty": 0, "NULL": 0}
+  },
+  "rights": {
+    "license": "public domain (U.S. government work)",
+    "link": "https://www.usa.gov/government-works",
+    "attribution": "U.S. Department of Education, College Scorecard"
+  }
+}

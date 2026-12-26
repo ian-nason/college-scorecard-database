@@ -1,0 +1,49 @@
+{
+  "dataset_id": "college-scorecard",
+  "sources": [
+    {
+      "name": "College Scorecard data release page",
+      "kind": "page",
+      "url": "https://collegescorecard.ed.gov/data/",
+      "note": "Check on every refresh: release page announces new editions ('last updated November 2, 2026' at pin time). A page change is never itself evidence of changed data."
+    },
+    {
+      "name": "Documentation and errata page",
+      "kind": "page",
+      "url": "https://collegescorecard.ed.gov/data/data-documentation/",
+      "note": "Current documentation and errata."
+    },
+    {
+      "name": "Most Recent Cohorts - Institution ZIP",
+      "kind": "file",
+      "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip",
+      "pinned": {
+        "size": 24209950,
+        "last_modified": "Mon, 02 Nov 2026 17:12:01 GMT",
+        "sha256": "4c31be45bb6defc17a972a8084a88d3d7ba4a4044884ea9529c03c7570a7305d"
+      },
+      "note": "Release filenames are dated (…_MMDDYYYY.zip): a new edition appears as a NEW url on the release page while this one may 404 (new-edition signal)."
+    },
+    {
+      "name": "Most Recent Cohorts - Field of Study ZIP",
+      "kind": "file",
+      "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
+      "pinned": {
+        "size": 33857926,
+        "last_modified": "Thu, 08 Oct 2026 22:27:22 GMT",
+        "sha256": "d42cd9ec5ffb4868e0f87f988fdbe10dc6c78adf427f9f6e5026a706d715be06"
+      }
+    },
+    {
+      "name": "College Scorecard data dictionary (with cohort maps)",
+      "kind": "file",
+      "url": "https://collegescorecard.ed.gov/files/CollegeScorecardDataDictionary.xlsx",
+      "pinned": {
+        "size": 769715,
+        "last_modified": "Wed, 09 Dec 2026 20:50:02 GMT",
+        "sha256": "8d258487f252aedc8c87bace61556446d49245bfe374734548bd861118e5cc4c"
+      },
+      "note": "Stable URL, mutable content: the dictionary is revised in place (this pin is newer than the old assets URL). Compare Last-Modified/hash."
+    }
+  ]
+}

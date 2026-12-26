@@ -1,0 +1,90 @@
+repo: Nason/college-scorecard-database
+file: college-scorecard.duckdb
+pretty_name: College Scorecard - Most Recent Cohorts, Institution & Field of Study (Nov 2 / Oct 15, 2026 releases) with Full Data Dictionary
+license: other
+license_name: us-government-works
+license_link: https://www.usa.gov/government-works
+tags: [education, college-scorecard, department-of-education, earnings, debt, completion, field-of-study, cip, opeid, ipeds, higher-education, public-data, duckdb]
+size_category: 100K<n<1M
+alias: db
+intro: |
+  The U.S. Department of Education **College Scorecard "Most Recent Cohorts"
+  files** as exact official snapshots, with the agency's complete data
+  dictionary (including the variable-level cohort / measurement-year maps)
+  as queryable tables:
+
+  * `institution` - institution-level file (**release of November 2,
+    2026**): 6,272 institutions x all **3,379 source columns**, one row per
+    `UNITID`. Admissions, cost, aid, debt, completion, repayment and
+    earnings outcome measures; many outcome measures are reported at the
+    six-digit OPE ID group and repeated across that group's campuses
+    (retained as-is; 466 of the 4,956 OPEID6 groups span several UNITIDs).
+  * `field_of_study` - field-of-study file (**release of October 15,
+    2026**): 223,587 program rows x all **230 source columns**, one row per
+    (`UNITID`, `OPEID6`, `CIPCODE`, `CREDLEV`). Four-digit CIP program x
+    credential-level counts, debt and earnings cohorts. 5,573 rows carry
+    `UNITID='NA'` (OPEID6-only reporting roots); `UNITID` x `CIPCODE` x
+    `CREDLEV` alone is NOT unique in this edition - always key on all four
+    columns.
+  * `institution_dictionary`, `field_of_study_dictionary`,
+    `institution_cohort_map_most_recent`, `institution_cohort_map`,
+    `field_of_study_cohort_map`, `dictionary_glossary`,
+    `dictionary_changelog`, `dictionary_readme` - every sheet of the pinned
+    `CollegeScorecardDataDictionary.xlsx` (collegescorecard.ed.gov/files,
+    modified 2026-12-09), verbatim with `sheet_row` locators. Every shipped
+    data column is dictionary-labelled, and the cohort-map tables give each
+    variable's cohort and measurement years (four institution columns differ
+    from their dictionary spelling by letter case only: `D150_4_AIANOLD`,
+    `D150_4_HISPOLD`, `D150_L4_AIANOLD`, `D150_L4_HISPOLD`).
+  * `sources` - the pinned official downloads: URL, SHA-256, bytes,
+    Last-Modified, retrieval instant (2026-12-26) and extracted-member
+    identity.
+
+  Every source column is an exact VARCHAR copy under its source name.
+  `UNITID`, `OPEID`, `OPEID6`, `CIPCODE` (4-digit CIP) and `CREDLEV` stay
+  TEXT with leading zeros. The files' suppression / missing tokens - `PS`
+  (privacy suppressed) and `NA` (not available); these editions carry no
+  other token and no empty cell - are preserved byte-for-byte and never
+  become SQL NULL, so suppressed cells can never be confused with values:
+  `TRY_CAST(col AS DOUBLE)` is NULL exactly on the tokens. Each data row
+  carries `source_line` (1-based physical line in the official CSV, header
+  = line 1) and `source_file` as exact row locators.
+
+  **Interpretation limits.** `CIPCODE` here is the four-digit CIP, a BROADER
+  grouping than the six-digit CIP used by IPEDS completions and the NCES
+  CIP-SOC crosswalk - compare at the 4-digit prefix only. Earnings and debt
+  medians are cohort statistics of the covered (mostly Title IV) students
+  for the cohort years given in the cohort-map tables: do not multiply
+  group-level earnings across campuses, do not average medians into a
+  national median, and never infer placement into linked occupations.
+  Align completion cohorts, campuses and reporting roots (OPEID6 vs UNITID)
+  before any substantive comparison.
+quick_start_sql: |
+  -- Bachelor's-degree programs with observed one-year earnings at one
+  -- institution (tokens stay text: TRY_CAST drops 'PS'/'NA' safely)
+  SELECT CIPCODE, CIPDESC, CREDLEV,
+         TRY_CAST(EARN_MDN_HI_1YR AS DOUBLE) AS earn_mdn_hi_1yr,
+         EARN_MDN_HI_1YR AS earn_token_or_value,
+         source_line
+  FROM db.field_of_study
+  WHERE UNITID = '100654' AND CREDLEV = '3'
+  ORDER BY CIPCODE;
+footer: |
+  ## Coverage and joins
+
+  Coverage is the two current "Most Recent Cohorts" files at the 2026-12-26
+  retrieval (release page last updated November 2, 2026): pooled cohorts
+  through academic year 2025-26 for institution variables and through
+  2024-25 for field-of-study variables - the per-variable cohort years are
+  in `institution_cohort_map_most_recent` and `field_of_study_cohort_map`.
+  Join to IPEDS (`Nason/ipeds-database`) on `UNITID` (cast `base.hd.unitid`
+  to VARCHAR; 5,802 of 6,272 institution rows and 5,791 of the 6,012
+  distinct numeric program-file UNITIDs match the 2025 directory year - the
+  rest are mostly non-IPEDS OPEID6 reporting roots or units outside the
+  2025 directory). Join program rows to the NCES CIP2020-SOC2018 crosswalk
+  at the 4-digit CIP prefix only (CIP4 is broader than CIP6). Do not treat
+  `PS`/`NA` as zero; do not sum campus rows that share an OPEID6 group
+  without checking the cohort-map grain.
+
+  Reproducible build, pinned sources and receipts:
+  https://github.com/ian-nason/college-scorecard-database

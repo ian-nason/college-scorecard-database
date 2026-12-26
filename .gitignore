@@ -1,0 +1,6 @@
+__pycache__/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+.pytest_cache/
+uv.lock
