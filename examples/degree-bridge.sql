@@ -1,38 +1,20 @@
--- Example 2: Field-of-study rows against the NCES CIP2020->SOC2018 degree
--- bridge, at the ONLY defensible resolution: the 4-digit CIP prefix.
---
--- Input: the `pairs` table of the published nces-cip-soc datapond dataset -
--- the 5,723 real (non-sentinel) CIP6 x SOC pairs of the NCES CIP2020-SOC2018
--- crosswalk forward listing over 1,948 CIP6 programs (workbook sha256
--- ba3d59a1..., published 2020-04-30):
---   ATTACH 'https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/19ce20a62b09338d8bc47dafbad7ebedc17f58f7/nces_cip_soc.duckdb' AS cipsoc (READ_ONLY);
---   CREATE TEMP TABLE pairs AS SELECT cip2020_code AS cip6, soc2018_code AS soc FROM cipsoc.pairs;
--- (The tested run attached a hash-verified local copy of that artifact,
--- sha256 fa156d6b..., and cross-checked the pair list against the pinned
--- official workbook itself: identical 5,723 pairs.)
---
--- RESOLUTION LIMITS (read before using any number below):
--- * CIP4 (Scorecard CIPCODE) is a BROADER grouping than the crosswalk's
---   CIP6: "matched prefix" means at least one 6-digit program under the
---   4-digit prefix has a SOC match - NOT that every program in the row's
---   cell does, and NOT that graduates work in those occupations.
--- * Never imply placement into linked occupations; the crosswalk is a
---   curricular-content bridge, not an employment outcome.
--- * Align completion cohorts, campuses and reporting roots (OPEID6 vs
---   UNITID) before any substantive comparison; never multiply earnings
---   across campuses, never average medians into a national median.
--- * Earnings cells are cohort medians with suppression: report observed
---   (numeric) vs PS vs NA counts together, as below.
+-- Scorecard field rows with at least one mapped program in their four-digit family
+-- Runs as is in a fresh DuckDB session. Every input is attached at a fixed revision.
+INSTALL httpfs;
+LOAD httpfs;
+ATTACH 'https://huggingface.co/datasets/Nason/college-scorecard-database/resolve/ed7f358f1d6afc485765361c66296a94c8dee505/college-scorecard.duckdb' AS db (READ_ONLY);
+ATTACH 'https://huggingface.co/datasets/Nason/nces-cip-soc-database/resolve/c8c44963ca870cc0b3901ca16583137840b9f68f/nces_cip_soc.duckdb' AS cipsoc (READ_ONLY);
 
+-- A program family can correspond to many jobs. This is a coverage check only.
+-- Keep PS and NA separate. Do not infer graduate placements from the bridge.
+CREATE TEMP TABLE f AS
 WITH matched_cip4 AS (
-  SELECT DISTINCT substr(replace(cip6, '.', ''), 1, 4) AS cip4
-  FROM pairs
-),
-f AS (
-  SELECT CIPCODE, CREDLEV, CREDDESC, EARN_MDN_HI_1YR,
-         (CIPCODE IN (SELECT cip4 FROM matched_cip4)) AS bridged
-  FROM db.field_of_study
+    SELECT DISTINCT substr(replace(cip2020_code, '.', ''), 1, 4) AS cip4
+    FROM cipsoc.pairs
 )
+SELECT CIPCODE, CREDLEV, CREDDESC, EARN_MDN_HI_1YR,
+       CIPCODE IN (SELECT cip4 FROM matched_cip4) AS bridged
+FROM db.field_of_study;
 
 -- (a) headline coverage: program rows whose CIP4 prefix is represented by
 --     at least one matched NCES program
