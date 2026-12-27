@@ -1,0 +1,38 @@
+{
+ "url": "https://huggingface.co/datasets/Nason/college-scorecard-database/resolve/ed7f358f1d6afc485765361c66296a94c8dee505/college-scorecard.duckdb",
+ "label": "published-hf",
+ "python": {
+  "duckdb": "2.0.1",
+  "datapond": "0.1.8",
+  "rows": 6272,
+  "width": 3381,
+  "named_cell": [
+   "100654",
+   "41266",
+   2
+  ],
+  "earn_profile": [
+   5289,
+   622,
+   361
+  ],
+  "fos_rows": 223587
+ },
+ "r": {
+  "duckdb": "1.5.5",
+  "datapond": "0.1.1",
+  "rows": 6272,
+  "width": 3381,
+  "named_cell": [
+   "100654",
+   "41266",
+   "2"
+  ],
+  "earn_profile": [
+   5289,
+   622,
+   361
+  ],
+  "fos_rows": 223587
+ }
+}

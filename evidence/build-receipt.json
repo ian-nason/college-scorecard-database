@@ -1,0 +1,60 @@
+{
+  "plan_frozen_utc": "2026-12-26T19:55:00Z",
+  "db": "college-scorecard.duckdb",
+  "db_bytes": 160444416,
+  "db_sha256": "33703221db1ad5c94559168b4a8f6cd3e208dc12aab9bf8b50c82fc7c73aaf92",
+  "started_utc": "2026-12-26T20:08:19Z",
+  "tables": [
+    {
+      "table": "dictionary_changelog",
+      "rows": 144
+    },
+    {
+      "table": "dictionary_glossary",
+      "rows": 16
+    },
+    {
+      "table": "dictionary_readme",
+      "rows": 28
+    },
+    {
+      "table": "field_of_study",
+      "rows": 223587
+    },
+    {
+      "table": "field_of_study_cohort_map",
+      "rows": 1797
+    },
+    {
+      "table": "field_of_study_dictionary",
+      "rows": 244
+    },
+    {
+      "table": "institution",
+      "rows": 6272
+    },
+    {
+      "table": "institution_cohort_map",
+      "rows": 3379
+    },
+    {
+      "table": "institution_cohort_map_most_recent",
+      "rows": 3379
+    },
+    {
+      "table": "institution_dictionary",
+      "rows": 3748
+    },
+    {
+      "table": "sources",
+      "rows": 3
+    }
+  ],
+  "total_rows": 242597,
+  "build": {
+    "git_commit": "f0c655ef5a74b6b59e5484351f591778a6f8384a",
+    "command": "python build_database.py",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "built_at": "2026-12-26T20:09:52Z"
+  }
+}

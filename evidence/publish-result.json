@@ -1,0 +1,17 @@
+{
+ "repo": "Nason/college-scorecard-database",
+ "revision": "ed7f358f1d6afc485765361c66296a94c8dee505",
+ "data_revision": "c136f2919896870b61992159ffa6d085728c98bf",
+ "urls": {
+  "college-scorecard.duckdb": "https://huggingface.co/datasets/Nason/college-scorecard-database/resolve/ed7f358f1d6afc485765361c66296a94c8dee505/college-scorecard.duckdb",
+  "DICTIONARY.md": "https://huggingface.co/datasets/Nason/college-scorecard-database/resolve/ed7f358f1d6afc485765361c66296a94c8dee505/DICTIONARY.md",
+  "release-manifest.json": "https://huggingface.co/datasets/Nason/college-scorecard-database/resolve/ed7f358f1d6afc485765361c66296a94c8dee505/release-manifest.json",
+  "README.md": "https://huggingface.co/datasets/Nason/college-scorecard-database/resolve/ed7f358f1d6afc485765361c66296a94c8dee505/README.md"
+ },
+ "verification": {
+  "DICTIONARY.md": "git-blob-sha1",
+  "README.md": "git-blob-sha1",
+  "college-scorecard.duckdb": "lfs-sha256",
+  "release-manifest.json": "git-blob-sha1"
+ }
+}
