@@ -1,14 +1,15 @@
 # Tested examples
 
-Both examples were executed against the built database and hash-verified
-copies of the referenced artifacts on 2026-12-26; expected outputs are in
-`expected-results/`.
+Each SQL file runs as is in a fresh DuckDB session: it attaches its own inputs
+from Hugging Face at fixed revisions. Paste it into the DuckDB CLI, or run
+`python examples/run_examples.py`, which also compares the output with
+`expected-results/results.json`.
 
 ## 1. `ipeds-match.sql` — IPEDS directory match
 
 Directory-presence counts of Scorecard identifiers in the latest IPEDS
 directory year (`Nason/ipeds-database`, pinned revision `ef6e3200...`,
-`base.hd` max year 2025, 5,985 units):
+`main.hd` max year 2025, 5,985 units):
 
 | part | total | matched |
 |---|---:|---:|
@@ -24,7 +25,7 @@ UNITID) before a substantive join.
 ## 2. `degree-bridge.sql` — NCES CIP→SOC degree bridge at CIP4
 
 The `pairs` table of the published **nces-cip-soc** datapond dataset
-(`Nason/nces-cip-soc-database`, revision `19ce20a6...`; the 5,723 real
+(`Nason/nces-cip-soc-database`, revision `c8c44963...`; the 5,723 real
 unique forward pairs of the NCES CIP2020→SOC2018 crosswalk over 1,948 CIP6
 programs — sentinel "no match" codes excluded) is bridged to the program
 file at the **4-digit CIP prefix**, the only resolution the Scorecard
@@ -32,9 +33,7 @@ program key supports: **218,402 of 223,587** program rows have a CIP4 prefix
 represented by at least one matched NCES program. The most common unbridged
 prefixes are `3099`, `5111`, `3000`, `5199`. Parts (c)/(d) report the
 overlap by credential level and 2-digit CIP family with observed vs `PS` vs
-`NA` one-year-earnings counts side by side. The tested run also re-derived
-the pair list from the pinned official workbook (sha256 `ba3d59a1...`)
-directly: identical 5,723 pairs, identical results.
+`NA` one-year-earnings counts side by side.
 
 ### Resolution limits (apply to both examples)
 
